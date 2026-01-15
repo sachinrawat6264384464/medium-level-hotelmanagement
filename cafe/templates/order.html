@@ -1,0 +1,263 @@
+<!-- cafe/templates/order.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>menu</title>
+</head>
+<style>
+  
+
+/* Basic styling for the form */
+form {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background-color: #ce8e5a;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #0b130b; /* Green for the header */
+    margin-bottom: 20px;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Styling for each menu section */
+.menu-section {
+    margin-bottom: 20px;
+}
+
+.menu-section h3 {
+    font-size: 1.5em;
+    color: #333; /* Dark grey for section headers */
+    margin-bottom: 10px;
+    font-weight: bold;
+    border-bottom: 2px solid #f70303; /* Green underline for section headers */
+    padding-bottom: 5px;
+}
+
+/* Styling the menu items */
+.menu-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-item {
+    height: 20px;
+    color: rgb(16, 1, 1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #f90606; /* Light grey background for menu items */
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease;
+}
+
+.menu-item:hover {
+ 
+    cursor: pointer;/* Slightly darker on hover */
+}
+
+/* Styling the checkbox and label */
+.menu-label {
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #333; /* Dark grey for text */
+}
+
+.item-name {
+    font-weight: bold;
+    color: #2c3e50; /* Dark blue-grey for item names */
+}
+
+.item-price {
+    font-size: 1.1em;
+    color: #e74c3c; /* Red for prices */
+    font-weight: bold;
+}
+
+input[type="checkbox"] {
+    transform: scale(1.2);
+    margin-right: 10px;
+    accent-color: #4CAF50; /* Green checkbox color */
+}
+
+/* Submit button styling */
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #4CAF50; /* Green background for the button */
+    color: white;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+    background-color: #45a049; /* Darker green on hover */
+}
+
+.submit-btn:active {
+    background-color: #388e3c; /* Even darker green on click */
+}
+
+/* For form inputs */
+input[type="text"], input[type="number"], select {
+    padding: 8px;
+    font-size: 1.1em;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    width: 100%;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    background-color: #f9f9f9; /* Light background for input fields */
+    transition: border-color 0.3s ease;
+}
+input[type="text"], input[type="number"], select:hover{
+   cursor: pointer;
+}
+input[type="text"]:focus, input[type="number"]:focus, select:focus {
+    border-color: #4CAF50; /* Green focus border */
+    outline: none;
+}
+.con{
+  width: 8%;
+  height: 5vh;
+  margin-left: 510px;
+}
+.con:hover{
+ cursor: pointer;
+}
+a {
+            display: inline-block;
+            margin-top: 20px;
+            
+            text-decoration: none;
+            background: #457b9d;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            position: absolute;
+            left: 150px;
+        }
+        a:hover {
+            background: #1d3557;
+        }
+#quantity{
+ width: 100px;
+ height: 30px;
+ margin-top: 5px;
+}
+/* Style for number input (quantity) */
+input[type="number"] {
+    width: 100px;
+    height: 35px;
+    font-size: 1.1em;
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9; /* Light background for input fields */
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+/* Hover effect for number input */
+input[type="number"]:hover {
+    cursor: pointer;
+    border-color: #4CAF50; /* Green border on hover */
+}
+
+/* Focus effect for number input */
+input[type="number"]:focus {
+    border-color: #4CAF50; /* Green border on focus */
+    outline: none;
+}
+
+</style>
+<body style="background-color: #0b130b;">
+<form method="POST">
+  {% csrf_token %}
+  <h2> Welcome to Rawat Bhojnaley</h2>
+
+  <div class="menu-section">
+      <h3>Light Food</h3>
+      <div class="menu-items">
+          {% for item in form.light_food %}
+              <div class="menu-item">
+                  <label>
+                      {{ item }} <!-- This will display the checkbox -->
+                      {{ item.choice_value.price }} <!-- Displaying name and price -->
+                  </label>
+                  <input type="number"  id="quantity_{{ item.choice_value.id }}" name="quantity_{{ item.choice_value.id }}" min="1" max="100" value="1" >
+
+              </div>
+          {% endfor %}
+      </div>
+  </div>
+
+  <div class="menu-section">
+      <h3>Heavy Food</h3>
+      <div class="menu-items">
+          {% for item in form.heavy_food %}
+              <div class="menu-item">
+                  <label>
+                      {{ item }} <!-- Checkbox -->
+                      {{ item.choice_value.price }} <!-- Name and price -->
+                  </label>
+                  <input type="number"  id="quantity_{{ item.choice_value.id }}" name="quantity_{{ item.choice_value.id }}" min="1" max="100" value="1" >
+                  
+              </div>
+          {% endfor %}
+      </div>
+  </div>
+
+  <div class="menu-section">
+      <h3>Chapati</h3>
+      <div class="menu-items">
+          {% for item in form.chapati %}
+              <div class="menu-item">
+                  <label>
+                      {{ item }} <!-- Checkbox -->
+                       {{ item.choice_value.price }} <!-- Name and price -->
+                  </label>
+                  <input type="number"  id="quantity_{{ item.choice_value.id }}" name="quantity_{{ item.choice_value.id }}" min="1" max="100" value="1" >
+               
+              </div>
+          {% endfor %}
+      </div>
+  </div>
+
+  <div class="menu-section">
+      <h3>Drinks</h3>
+      <div class="menu-items">
+          {% for item in form.drink %}
+              <div class="menu-item">
+                  <label>
+                      {{ item }} <!-- Checkbox -->
+                      {{ item.choice_value.price }} <!-- Name and price -->
+                  </label>
+                  <input type="number"  id="quantity_{{ item.choice_value.id }}" name="quantity_{{ item.choice_value.id }}" min="1" max="100" value="1" >
+                 
+              </div>
+          {% endfor %}
+      </div>
+  </div>
+
+  <button type="submit" style="background-color: rgb(8, 8, 193); color: white;" class="con">Confirm order</button><a href="{% url 'home' %}">Back to Home</a>
+</form>
+</body>
+</html>

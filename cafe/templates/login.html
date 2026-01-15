@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+/* Basic Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Background and center alignment */
+body {
+  background: linear-gradient(135deg, #ff5f6d, #ffc371); /* Gradient background */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* Login container styling */
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent background */
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px); /* Adds a blur effect */
+}
+
+/* Form styling */
+.login-form {
+  text-align: center;
+}
+
+h2 {
+  font-size: 2em;
+  color: #333;
+  margin-bottom: 30px;
+  font-weight: bold;
+}
+
+/* Input group styling */
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 15px 10px;
+  font-size: 1.1em;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  background-color: #f9f9f9;
+  transition: 0.3s ease-in-out;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  border-color: #ff5f6d; /* Red color on focus */
+}
+
+/* Focus animation */
+.input-focus {
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: #ff5f6d; /* Animated line color */
+  transition: width 0.3s ease-in-out;
+}
+
+input[type="text"]:focus ~ .input-focus,
+input[type="password"]:focus ~ .input-focus {
+  width: 100%;
+}
+
+/* Button styling */
+button {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.2em;
+  background-color: #ff5f6d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #ff2f5d;
+}
+
+/* Footer links styling */
+.footer-links {
+  margin-top: 20px;
+}
+
+.footer-links a {
+  display: inline-block;
+  text-decoration: none;
+  color: #333;
+  margin: 5px;
+  font-size: 0.9em;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #ff5f6d;
+}
+
+/* Adding responsiveness */
+@media (max-width: 400px) {
+  .login-container {
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 1.6em;
+  }
+}
+
+
+</style>
+<body>
+  <div class="login-container">
+    <div class="login-form">
+      {% csrf_token %}
+      <h2>Login</h2>
+      <form method="POST">
+        {% csrf_token %}
+        
+        <div class="input-group">
+          <input type="text" name="username" placeholder="Username" required>
+          <span class="input-focus"></span>
+        </div>
+      
+        <div class="input-group">
+          <input type="password" name="password" placeholder="Password" required>
+          <span class="input-focus"></span>
+        </div>
+      
+        {% if form.errors %}
+        <div class="error">Invalid username or password</div>
+        {% endif %}
+      
+        <button type="submit">Login</button>
+      
+        <div class="footer-links">
+          <a href="#">Forgot Password?</a>
+          <a href="#">Create an Account</a>
+        </div>
+      </form>
+      <a href="{% url 'logout' %}">Logout</a>
+    </div>
+  </div>
+</body>
+</html>
